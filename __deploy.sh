@@ -9,7 +9,7 @@ DIR=$(dirname "$(readlink -f "$0")")
 if [ -z "$P" ]; then
     echo copy files to homedir
     rsync -a --delete "$DIR/tmux/" ~/.tmux/
-    cp "$DIR/tmux.conf" ~/.tmux.conf
+    cp "$DIR/tmux/tmux_unified.conf" ~/.tmux.conf
 
     exit $?
 fi
@@ -22,7 +22,7 @@ if [[ ${P//*:} != "$P" ]]; then
 fi
 
 rsync -rptvz --delete --exclude ".git" "$DIR"/tmux/ "$P":~/.tmux
-rsync -rptvz --delete --exclude ".git" "$DIR"/tmux.conf "$P":~/.tmux.conf
+rsync -rptvz "$DIR"/tmux/tmux_unified.conf "$P":~/.tmux.conf
 
 
 #echo '
